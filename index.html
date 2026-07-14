@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Video Production | Створення авто-контенту</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Black', Gadget, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0a0a0c;
+            color: #fff;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* Навігація */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 5%;
+            background: rgba(10, 10, 12, 0.9);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #ff003c;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 22px;
+            letter-spacing: 2px;
+            color: #ff003c;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            font-family: sans-serif;
+            font-weight: bold;
+        }
+
+        .nav-links a:hover {
+            color: #ff003c;
+        }
+
+        /* Головний банер */
+        .hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.7), #0a0a0c), url('https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            margin-top: 70px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            text-transform: uppercase;
+            text-shadow: 0 0 20px #ff003c;
+            margin-bottom: 20px;
+        }
+
+        /* Секції та контейнери */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            border-left: 5px solid #ff003c;
+            padding-left: 15px;
+            margin-top: 20px;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .video-card {
+            background: #121216;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #222;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            border-color: #ff003c;
+            box-shadow: 0 5px 15px rgba(255, 0, 60, 0.2);
+        }
+
+        .video-placeholder {
+            height: 180px;
+            background: linear-gradient(45deg, #1c1c24, #2a2a38);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            position: relative;
+        }
+
+        .video-placeholder::after {
+            content: '▶';
+            font-size: 2.5rem;
+            color: #ff003c;
+            opacity: 0.8;
+        }
+
+        .video-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .video-info h3 {
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        .watch-btn {
+            display: block;
+            text-align: center;
+            background: #ff003c;
+            color: #fff;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-family: sans-serif;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .watch-btn:hover {
+            background: #cc0030;
+        }
+
+        /* Калькулятор послуг */
+        .calc-box {
+            background: #121216;
+            padding: 40px;
+            border-radius: 10px;
+            border: 1px solid #ff003c;
+            max-width: 600px;
+            margin: 40px auto 0 auto;
+        }
+
+        .calc-group {
+            margin-bottom: 25px;
+            font-family: sans-serif;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            font-family: 'Arial Black', sans-serif;
+        }
+
+        select {
+            width: 100%;
+            padding: 15px;
+            background: #1c1c24;
+            border: 1px solid #333;
+            color: #fff;
+            font-size: 1rem;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .total-price {
+            font-size: 1.8rem;
+            text-align: center;
+            margin-top: 20px;
+            color: #ff003c;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: #000;
+            color: #555;
+            font-size: 0.8rem;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">AutoShot / Даня</div>
+        <ul class="nav-links">
+            <li><a href="#lviv">Lviv</a></li>
+            <li><a href="#west">West</a></li>
+            <li><a href="#rovertech">Rovertech</a></li>
+            <li><a href="#calc">Калькулятор</a></li>
+        </ul>
+    </nav>
+
+    <div class="hero">
+        <h1>Портфоліо авто-контенту</h1>
+        <p style="font-size: 1.2rem; font-family: sans-serif; color: #aaa;">Динамічні ролики та зйомка для провідних брендів</p>
+    </div>
+
+    <div class="container">
+        
+        <h2 id="lviv">Auto House Lviv</h2>
+        <div class="video-grid">
+            <div class="video-card">
+                <div class="video-placeholder"></div>
+                <div class="video-info">
+                    <h3>Відео огляд #1</h3>
+                    <a href="https://vt.tiktok.com/ZSXFNY6TY/" target="_blank" class="watch-btn">Дивитись у TikTok</a>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-placeholder"></div>
+                <div class="video-info">
+                    <h3>Відео огляд #2</h3>
+                    <a href="https://vt.tiktok.com/ZSXFNAub4/" target="_blank" class="watch-btn">Дивитись у TikTok</a>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-placeholder"></div>
+                <div class="video-info">
+                    <h3>Відео огляд #3</h3>
+                    <a href="https://vt.tiktok.com/ZSXFNXjxH/" target="_blank" class="watch-btn">Дивитись у TikTok</a>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-placeholder"></div>
+                <div class="video-info">
+                    <h3>Відео огляд #4</h3>
+                    <a href="https://vt.tiktok.com/ZSXFNgyqM/" target="_blank" class="watch-btn">Дивитись у TikTok</a>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-placeholder"></div>
+                <div class="video-info">
+                    <h3>Відео огляд #5</h3>
+                    <a href="https://vt.tiktok.com/ZSXFN3nwj/" target="_blank" class="watch-btn">Дивитись у TikTok</a>
+                </div>
+            </div>
+        </div>
+
+        <h2 id="west">Auto House West</h2>
+        <div class="video-grid">
+            <div class="video-card">
+                <div class="video-placeholder"></div>
+                <div class="video-info">
+                    <h3>Проєкт West #1</h3>
+                    <a href="https://vt.tiktok.com/ZSXFNs2tE/" target="_blank" class="watch-btn">Дивитись у TikTok</a>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-placeholder"></div>
+                <div class="video-info">
+                    <h3>Проєкт West #2</h3>
+                    <a href="https://vt.tiktok.com/ZSXFN7NVP/" target="_blank" class="watch-btn">Дивитись у TikTok</a>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-placeholder"></div>
+                <div class="video-info">
+                    <h3>Проєкт West #3</h3>
+                    <a href="https://vt.tiktok.com/ZSXFNwW7u/" target="_blank" class="watch-btn">Дивитись у TikTok</a>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-placeholder"></div>
+                <div class="video-info">
+                    <h3>Проєкт West #4</h3>
+                    <a href="https://vt.tiktok.com/ZSXFNGsyJ/" target="_blank" class="watch-btn">Дивитись у TikTok</a>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-placeholder"></div>
+                <div class="video-info">
+                    <h3>Проєкт West #5</h3>
+                    <a href="https://vt.tiktok.com/ZSXFNgPMV/" target="_blank" class="watch-btn">Дивитись у TikTok</a>
+                </div>
+            </div>
+        </div>
+
+        <h2 id="rovertech">Rovertech</h2>
+        <div class="video-grid">
+            <div class="video-card">
+                <div class="video-placeholder"></div>
+                <div class="video-info">
+                    <h3>Динаміка Rovertech #1</h3>
+                    <a href="https://vt.tiktok.com/ZSXFNvS68/" target="_blank" class="watch-btn">Дивитись у TikTok</a>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-placeholder"></div>
+                <div class="video-info">
+                    <h3>Динаміка Rovertech #2</h3>
+                    <a href="https://vt.tiktok.com/ZSXFNtVRv/" target="_blank" class="watch-btn">Дивитись у TikTok</a>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-placeholder"></div>
+                <div class="video-info">
+                    <h3>Динаміка Rovertech #3</h3>
+                    <a href="https://vt.tiktok.com/ZSXFNgP9h/" target="_blank" class="watch-btn">Дивитись у TikTok</a>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-placeholder"></div>
+                <div class="video-info">
+                    <h3>Динаміка Rovertech #4</h3>
+                    <a href="https://vt.tiktok.com/ZSXFNpEAn/" target="_blank" class="watch-btn">Дивитись у TikTok</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="calc">
+            <h2>Розрахунок вартості зйомки</h2>
+            <div class="calc-box">
+                <div class="calc-group">
+                    <label for="videoType">Обери тип контенту:</label>
+                    <select id="videoType" onchange="calculatePrice()">
+                        <option value="1000">Монтаж короткого ролику (TikTok/Reels) — 700 грн</option>
+                        <option value="1000">Повноцінний огляд авто (до 10 хв) — 700 грн</option>
+                        <option value="1000">Професійна фотосесія — 700 грн</option>
+                    </select>
+                </div>
+
+                <div class="calc-group">
+                    <label for="carsCount">Кількість автомобілів:</label>
+                    <select id="carsCount" onchange="calculatePrice()">
+                        <option value="1">1 автомобіль</option>
+                        <option value="1.5">2 автомобілі (+50% до ціни)</option>
+                        <option value="2">3 або більше авто (Подвійна ціна)</option>
+                    </select>
+                </div>
+
+                <div class="total-price">
+                    Орієнтовна ціна: <span id="priceValue">700</span> грн
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        &copy; 2026 Створено Данею. Код та відео на максималках.
+    </footer>
+
+    <script>
+        function calculatePrice() {
+            const basePrice = parseFloat(document.getElementById('videoType').value);
+            const multiplier = parseFloat(document.getElementById('carsCount').value);
+            const finalPrice = basePrice * multiplier;
+            document.getElementById('priceValue').innerText = finalPrice;
+        }
+    </script>
+</body>
+</html>
